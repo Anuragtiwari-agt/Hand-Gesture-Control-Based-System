@@ -136,6 +136,7 @@ Hand-Gesture-Control-Based-System/
 ├── README.md                                        # Animated project documentation
 ├── assets/
 │   ├── header_banner.svg                            # Animated SVG hero banner
+│   ├── footer_banner.svg                            # Animated SVG wave footer banner
 │   ├── pipeline_animated.svg                        # Animated SVG pipeline diagram
 │   ├── gesture_showcase.gif                         # Animated 0-5 finger gesture showcase
 │   ├── video_preview.gif                            # Animated preview thumbnail for MP4 video
@@ -164,7 +165,16 @@ A complete **12-page academic thesis** is included at [`docs/Hand_Gesture_Contro
 
 <div align="center">
 
-**Authored by [Anurag Tiwari](https://github.com/Anuragtiwari-agt)**  
-<sub>If you find this project helpful, consider starring the repository!</sub>
+<a href="https://github.com/Anuragtiwari-agt/Hand-Gesture-Control-Based-System">
+  <img src="assets/footer_banner.svg" alt="Hand Gesture Control Based System Animated Footer" width="100%" />
+</a>
+
+<br/><br/>
+
+[![GitHub Profile](https://img.shields.io/badge/GitHub-@Anuragtiwari--agt-181717?style=for-the-badge&logo=github)](https://github.com/Anuragtiwari-agt)
+[![Star Repo](https://img.shields.io/github/stars/Anuragtiwari-agt/Hand-Gesture-Control-Based-System?style=for-the-badge&color=F59E0B)](https://github.com/Anuragtiwari-agt/Hand-Gesture-Control-Based-System/stargazers)
+[![Thesis PDF](https://img.shields.io/badge/Read-12--Page_Thesis-E11D48?style=for-the-badge&logo=adobeacrobatreader&logoColor=white)](docs/Hand_Gesture_Control_Based_System_Thesis.pdf)
+
+<sub><b>Anurag Tiwari</b> • Hand Gesture Control Based System • Built with OpenCV, MediaPipe & PyAutoGUI</sub>
 
 </div>
