@@ -1,0 +1,87 @@
+<svg viewBox="0 0 1060 220" width="1060" height="220" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="pBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0b1120"/>
+      <stop offset="100%" stop-color="#111827"/>
+    </linearGradient>
+    <marker id="pArrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#38bdf8"/>
+    </marker>
+  </defs>
+
+  <rect width="1060" height="220" rx="12" fill="url(#pBg)" stroke="#1e293b" stroke-width="1.5"/>
+  <text x="530" y="30" text-anchor="middle" font-family="'Segoe UI', sans-serif" font-size="13" font-weight="700" fill="#94a3b8" letter-spacing="1.6">REAL-TIME PROCESSING PIPELINE</text>
+
+  <!-- Connector Paths -->
+  <g stroke="#1e3a8a" stroke-width="3" fill="none">
+    <line x1="190" y1="112" x2="225" y2="112" marker-end="url(#pArrow)"/>
+    <line x1="390" y1="112" x2="425" y2="112" marker-end="url(#pArrow)"/>
+    <line x1="590" y1="112" x2="625" y2="112" marker-end="url(#pArrow)"/>
+    <line x1="790" y1="112" x2="825" y2="112" marker-end="url(#pArrow)"/>
+  </g>
+
+  <!-- Animated Data Packet Dots flowing left to right -->
+  <circle cy="112" r="4.5" fill="#34d399">
+    <animate attributeName="cx" values="192;222;392;422;592;622;792;822" keyTimes="0;0.14;0.28;0.42;0.56;0.70;0.84;1" dur="3.6s" repeatCount="indefinite"/>
+    <animate attributeName="opacity" values="0;1;0;1;0;1;0;1" keyTimes="0;0.07;0.2;0.35;0.48;0.63;0.76;0.9" dur="3.6s" repeatCount="indefinite"/>
+  </circle>
+
+  <!-- Node 1: Capture -->
+  <g transform="translate(26, 62)" font-family="'Segoe UI', sans-serif">
+    <rect width="164" height="100" rx="10" fill="#0f172a" stroke="#38bdf8" stroke-width="1.8">
+      <animate attributeName="stroke-opacity" values="0.5;1;0.5" dur="3.6s" begin="0s" repeatCount="indefinite"/>
+    </rect>
+    <text x="82" y="28" text-anchor="middle" font-size="11" font-weight="700" fill="#38bdf8">STEP 1</text>
+    <text x="82" y="50" text-anchor="middle" font-size="13.5" font-weight="700" fill="#f8fafc">Webcam Capture</text>
+    <text x="82" y="70" text-anchor="middle" font-family="Consolas, monospace" font-size="10.5" fill="#94a3b8">VideoCapture(0)</text>
+    <text x="82" y="87" text-anchor="middle" font-size="10.5" fill="#64748b">Live BGR Stream</text>
+  </g>
+
+  <!-- Node 2: Flip & RGB -->
+  <g transform="translate(226, 62)" font-family="'Segoe UI', sans-serif">
+    <rect width="164" height="100" rx="10" fill="#0f172a" stroke="#22d3ee" stroke-width="1.8">
+      <animate attributeName="stroke-opacity" values="0.5;1;0.5" dur="3.6s" begin="0.7s" repeatCount="indefinite"/>
+    </rect>
+    <text x="82" y="28" text-anchor="middle" font-size="11" font-weight="700" fill="#22d3ee">STEP 2</text>
+    <text x="82" y="50" text-anchor="middle" font-size="13.5" font-weight="700" fill="#f8fafc">Mirror &amp; Convert</text>
+    <text x="82" y="70" text-anchor="middle" font-family="Consolas, monospace" font-size="10.5" fill="#94a3b8">cv2.flip(frm, 1)</text>
+    <text x="82" y="87" text-anchor="middle" font-size="10.5" fill="#64748b">BGR &#8594; RGB Space</text>
+  </g>
+
+  <!-- Node 3: MediaPipe -->
+  <g transform="translate(426, 62)" font-family="'Segoe UI', sans-serif">
+    <rect width="164" height="100" rx="10" fill="#0f172a" stroke="#818cf8" stroke-width="1.8">
+      <animate attributeName="stroke-opacity" values="0.5;1;0.5" dur="3.6s" begin="1.4s" repeatCount="indefinite"/>
+    </rect>
+    <text x="82" y="28" text-anchor="middle" font-size="11" font-weight="700" fill="#818cf8">STEP 3</text>
+    <text x="82" y="50" text-anchor="middle" font-size="13.5" font-weight="700" fill="#f8fafc">MediaPipe Hands</text>
+    <text x="82" y="70" text-anchor="middle" font-family="Consolas, monospace" font-size="10.5" fill="#94a3b8">max_num_hands=1</text>
+    <text x="82" y="87" text-anchor="middle" font-size="10.5" fill="#64748b">21 Hand Landmarks</text>
+  </g>
+
+  <!-- Node 4: Count Fingers -->
+  <g transform="translate(626, 62)" font-family="'Segoe UI', sans-serif">
+    <rect width="164" height="100" rx="10" fill="#0f172a" stroke="#34d399" stroke-width="1.8">
+      <animate attributeName="stroke-opacity" values="0.5;1;0.5" dur="3.6s" begin="2.1s" repeatCount="indefinite"/>
+    </rect>
+    <text x="82" y="28" text-anchor="middle" font-size="11" font-weight="700" fill="#34d399">STEP 4</text>
+    <text x="82" y="50" text-anchor="middle" font-size="13.5" font-weight="700" fill="#f8fafc">Finger Classifier</text>
+    <text x="82" y="70" text-anchor="middle" font-family="Consolas, monospace" font-size="10.5" fill="#94a3b8">count_fingers()</text>
+    <text x="82" y="87" text-anchor="middle" font-size="10.5" fill="#64748b">cnt &#8712; {0,1,2,3,4,5}</text>
+  </g>
+
+  <!-- Node 5: PyAutoGUI -->
+  <g transform="translate(826, 62)" font-family="'Segoe UI', sans-serif">
+    <rect width="208" height="100" rx="10" fill="#0f172a" stroke="#f59e0b" stroke-width="1.8">
+      <animate attributeName="stroke-opacity" values="0.5;1;0.5" dur="3.6s" begin="2.8s" repeatCount="indefinite"/>
+    </rect>
+    <text x="104" y="28" text-anchor="middle" font-size="11" font-weight="700" fill="#fbbf24">STEP 5</text>
+    <text x="104" y="50" text-anchor="middle" font-size="13.5" font-weight="700" fill="#f8fafc">PyAutoGUI Keypress</text>
+    <text x="104" y="70" text-anchor="middle" font-family="Consolas, monospace" font-size="10.5" fill="#94a3b8">if prev != cnt:</text>
+    <text x="104" y="87" text-anchor="middle" font-size="10.5" fill="#64748b">right/left/up/down/space</text>
+  </g>
+
+  <text x="530" y="196" text-anchor="middle" font-family="Consolas, monospace" font-size="11" fill="#64748b">
+    Loop refreshes continuously until Esc (ASCII 27) releases camera &amp; closes OpenCV window
+  </text>
+</svg>
